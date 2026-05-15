@@ -114,6 +114,19 @@ second-brain/
 tail -f ~/Library/Logs/reminders-sync.log
 ```
 
+## Testing
+
+```bash
+make check   # structural checks — binaries on PATH, skills symlinked, daemon running, vault exists
+make test    # integration test — creates a real reminder, verifies daemon syncs it to Tasks/Done/
+```
+
+`make check` has no side effects. `make test` creates a temporary Apple Reminder and task file and cleans both up on exit (pass or fail).
+
+### Unit tests
+
+The pure logic in `reminders-daemon.swift` — `TaskFile` frontmatter parsing, `MOCUpdater` string manipulation, date formatting — is a natural unit test target. This will be implemented when the project graduates to a proper Swift package (`second-brain-mcp`), where a test target can be added without restructuring the current single-file scripts.
+
 ## Other commands
 
 ```bash

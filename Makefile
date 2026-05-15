@@ -13,7 +13,7 @@ TARGETS := $(addprefix $(BUILD_DIR)/, $(SOURCES))
 
 SWIFT_FLAGS := -framework EventKit -framework Foundation
 
-.PHONY: all build install uninstall clean
+.PHONY: all build install uninstall clean check test
 
 all: build
 
@@ -76,3 +76,11 @@ uninstall:
 
 clean:
 	rm -rf $(BUILD_DIR)
+
+# Structural checks — no side effects, safe to run anytime
+check:
+	@bash tests/check.sh
+
+# Integration test — creates a real reminder and task file, cleans up on exit
+test:
+	@bash tests/test.sh
